@@ -1,10 +1,12 @@
 from __future__ import print_function
 from __future__ import division
+import os
 import tensorflow as tf
 
-# DATA_PATH = '/Users/grzegorz/Rozne/Datasets/wmt16_de_en/'
-DATA_PATH = '/home/z1137405/Rozne/Datasets/wmt/'
-DATA_PATH = '/home/z1137405/Rozne/Datasets/vi/'
+# IWSLT'15 English-Vietnamese data, downloaded with `make data`.
+# Can be overridden with the NMT_DATA_PATH environment variable.
+DATA_PATH = os.environ.get('NMT_DATA_PATH', os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'data', 'iwslt15.en-vi', ''))
 
 
 class HParams(dict):
@@ -37,12 +39,12 @@ def get_hparams(**kwargs):
         src_max_len=85,
         tgt_max_len=85,
         num_epochs=8,
-        src_filename=DATA_PATH + 'train2.vi',  # '(..).2.de',
-        tgt_filename=DATA_PATH + 'train2.en',  # '(..).2.en',
-        test_src_filename=DATA_PATH + 'tst20132.vi',
-        test_tgt_filename=DATA_PATH + 'tst20132.en',
-        src_vocab_filename=DATA_PATH + 'vocab2.vi',
-        tgt_vocab_filename=DATA_PATH + 'vocab2.en',
+        src_filename=DATA_PATH + 'train.vi',
+        tgt_filename=DATA_PATH + 'train.en',
+        test_src_filename=DATA_PATH + 'tst2013.vi',
+        test_tgt_filename=DATA_PATH + 'tst2013.en',
+        src_vocab_filename=DATA_PATH + 'vocab.vi',
+        tgt_vocab_filename=DATA_PATH + 'vocab.en',
         checkpoints_path='./checkpoints/',
         eval_filename='/tmp/translations',
         src_eos_id=2,

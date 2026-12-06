@@ -320,4 +320,4 @@ class _NMTModel:
                     global_step=self.global_step)
             else:
                 self.train_op = self.optimizer.minimize(
-                    self.train_loss, global_step=self.global_step)
+                    self.loss, global_step=self.global_step)
