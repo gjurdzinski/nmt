@@ -166,7 +166,7 @@ class NMTModel:
 
     def train(self, num_epochs, eval_every, train_part=1.0):
         utils.print_time('Starting training')
-        b1, b2 = 0.0
+        b1, b2 = 0.0, 0.0
         for epoch in range(num_epochs):
             self.train_sess.run(self.train_model.iterator.initializer)
             num_batches = int(
